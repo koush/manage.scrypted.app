@@ -32,7 +32,7 @@ import { isInstalledApp } from '@/common/browser';
 import { connectedClient, getBaseHostname, isAppDomain } from '@/common/client';
 import { getFaPrefix } from '@/common/device-icons';
 import { getDeviceFromId } from '@/util/id-device';
-import { OauthClient } from '@scrypted/types';
+import { OauthClient, Settings } from '@scrypted/types';
 import { computed, ref } from 'vue';
 
 const props = defineProps<{
@@ -80,10 +80,16 @@ async function login() {
     redirect_uri = `https://home.scrypted.app/web/oauth/callback`;
   }
   url.searchParams.set('redirect_uri', redirect_uri);
+
+  const nonce = Array.from(crypto.getRandomValues(new Uint8Array(32)), b => b.toString(16).padStart(2, '0')).join('');
+  const cloud = connectedClient.value?.systemManager.getDeviceById<Settings>('@scrypted/cloud');
+  await cloud?.putSetting('stateNonce', nonce);
+
   url.searchParams.set('state', JSON.stringify({
     d: props.id,
     s: url.searchParams.get('state'),
     r: window.location.toString(),
+    n: nonce,
   }));
 
   window.location.href = url.toString();
