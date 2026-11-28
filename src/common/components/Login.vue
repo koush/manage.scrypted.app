@@ -109,8 +109,16 @@ async function doLogin() {
     try {
       const redirect_uri = new URL(window.location.href).searchParams.get('redirect_uri');
       if (redirect_uri) {
-        window.location.href = redirect_uri;
-        return;
+        try {
+          const parsed = new URL(redirect_uri, window.location.href);
+          // allow custom uri handlers and http(s), but never execute javascript or data urls.
+          if (parsed.protocol !== 'javascript:' && parsed.protocol !== 'data:') {
+            window.location.href = redirect_uri;
+            return;
+          }
+        }
+        catch (e) {
+        }
       }
 
     }
