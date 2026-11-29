@@ -29,9 +29,9 @@
         </v-list>
         <v-card-actions>
           <ToolbarTooltipButton force-icon raw-icon tooltip="Discord" href="https://discord.gg/DcFzmBHYGq"
-            icon="fab fa-discord" target="_blank">
+            icon="fa-brands fa-discord" target="_blank">
           </ToolbarTooltipButton>
-          <ToolbarTooltipButton force-icon raw-icon tooltip="Reddit" icon="fab fa-reddit"
+          <ToolbarTooltipButton force-icon raw-icon tooltip="Reddit" icon="fa-brands fa-reddit"
             href="https://www.reddit.com/r/Scrypted" target="_blank">
           </ToolbarTooltipButton>
           <ToolbarTooltipButton force-icon tooltip="Documentation" icon="fa-book" href="https://docs.scrypted.app"

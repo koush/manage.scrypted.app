@@ -7,6 +7,7 @@
 // Plugins
 import vuetify from './vuetify'
 import router from './router';
+import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
 
 // v-calendar
 import { setupCalendar, Calendar, DatePicker } from 'v-calendar';
@@ -19,6 +20,7 @@ import type { App } from 'vue'
 export function registerPlugins(app: App) {
   app.use(vuetify);
   app.use(router);
+  app.component('font-awesome-icon', FontAwesomeIcon)
 
   // Use plugin defaults (optional)
   app.use(setupCalendar, {});

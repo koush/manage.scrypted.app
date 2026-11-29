@@ -119,21 +119,21 @@
             <template v-slot:prepend>
               <template v-if="clipPath">
                 <v-card-subtitle class="mt-1">Edit Zone</v-card-subtitle>
-                <ToolbarTooltipButton :icon="getFaPrefix('fa-cancel')" variant="text" size="small"
+                <ToolbarTooltipButton icon="fa-cancel" variant="text" size="small"
                   @click="cancelClipPath" tooltip="Cancel"></ToolbarTooltipButton>
-                <ToolbarTooltipButton color="error" :icon="getFaPrefix('fa-broom-wide')" variant="text" size="small"
+                <ToolbarTooltipButton color="error" icon="fa-broom-wide" variant="text" size="small"
                   @click="resetClipPath" tooltip="Clear Points"></ToolbarTooltipButton>
-                <ToolbarTooltipButton color="success" :icon="getFaPrefix('fa-check')" variant="text" size="small"
+                <ToolbarTooltipButton color="success" icon="fa-check" variant="text" size="small"
                   @click="saveClipPath" tooltip="Save Points"></ToolbarTooltipButton>
               </template>
               <template v-if="videoClip">
-                <ToolbarTooltipButton color="error" :icon="getFaPrefix('fa-stop')" variant="text" size="small"
+                <ToolbarTooltipButton color="error" icon="fa-stop" variant="text" size="small"
                   @click="videoClip = undefined" :tooltip="`Stop Playback`">
                 </ToolbarTooltipButton>
               </template>
               <template v-else-if="hasRTC">
                 <template v-if="!playing">
-                  <ToolbarTooltipButton color="success" :icon="getFaPrefix('fa-play')" variant="text" size="small"
+                  <ToolbarTooltipButton color="success" icon="fa-play" variant="text" size="small"
                     @click="playing = destination" tooltip="Play">
                   </ToolbarTooltipButton>
                   <v-menu>
@@ -151,14 +151,14 @@
                   </v-menu>
                 </template>
                 <template v-else>
-                  <ToolbarTooltipButton color="error" :icon="getFaPrefix('fa-stop')" variant="text" size="small"
+                  <ToolbarTooltipButton color="error" icon="fa-stop" variant="text" size="small"
                     @click="playing = undefined" :tooltip="`Stop (Stream: ${destination})`">
                   </ToolbarTooltipButton>
-                  <ToolbarTooltipButton color="error" :icon="getFaPrefix(!muted ? 'fa-volume' : 'fa-volume-slash')"
+                  <ToolbarTooltipButton color="error" :icon="!muted ? 'fa-volume' : 'fa-volume-slash'"
                     variant="text" size="small" @click="muted = !muted" tooltip="Toggle Audio">
                   </ToolbarTooltipButton>
                   <ToolbarTooltipButton v-if="hasIntercom" color="error"
-                    :icon="getFaPrefix(!talkback ? 'fa-microphone' : 'fa-microphone-slash')" variant="text" size="small"
+                    :icon="!talkback ? 'fa-microphone' : 'fa-microphone-slash'" variant="text" size="small"
                     @click="talkback = !talkback" tooltip="Talk Back">
                   </ToolbarTooltipButton>
                 </template>
@@ -195,7 +195,7 @@ import { connectedClient, fixupAppDomainImageUrl, isAdmin } from '@/common/clien
 import { ClipPathModel } from '@/common/clip-path-model';
 import { getAllDevices } from '@/common/devices';
 import { isTouchDevice } from '@/common/size';
-import { getFaPrefix, typeToIcon } from '@/common/device-icons';
+import { typeToIcon } from '@/common/device-icons';
 import { getDeviceFromId, getIdFromRoute } from '@/util/id-device';
 import { sleep } from "@scrypted/common/src/sleep";
 import { ClipPath, ScryptedDeviceType, ScryptedInterface, ScryptedMimeTypes, Setting, Settings, VideoClip, VideoClips } from '@scrypted/types';

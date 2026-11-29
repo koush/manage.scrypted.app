@@ -30,7 +30,7 @@
           <v-list>
             <v-list-item v-for="plugin in plugins" :to="`/device/${plugin.id}`">
               <template v-slot:prepend>
-                <v-icon size="x-small">{{ getFaPrefix(typeToIcon(plugin.type)) }}</v-icon>
+                <v-icon size="x-small">{{ typeToIcon(plugin.type) }}</v-icon>
               </template>
               <template v-slot:append>
                 <div style="display: flex; justify-content: end; align-items: end; flex-direction: column;">

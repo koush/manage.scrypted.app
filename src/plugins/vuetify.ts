@@ -11,9 +11,9 @@ import '../styles/theme.scss'
 import '@xterm/xterm/css/xterm.css';
 import 'highlight.js/styles/github-dark.css';
 
-import { aliases, fa } from 'vuetify/iconsets/fa'
+import { aliases, fa } from 'vuetify/iconsets/fa-svg'
 
-import '../../scripts/font-awesome'
+import './font-awesome'
 
 import '../fonts/inter-4/inter.css'
 import '../styles/quicksand.css'

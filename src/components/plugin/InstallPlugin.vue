@@ -32,7 +32,7 @@
           </v-card-text>
           <v-card-actions>
             <v-spacer></v-spacer>
-            <v-btn variant="outlined" color="info" size="x-small" prepend-icon="fab fa-npm" :href="plugin.link"
+            <v-btn variant="outlined" color="info" size="x-small" prepend-icon="fa-brands fa-npm" :href="plugin.link"
               target="_blank">View
               On NPM</v-btn>
             <v-btn variant="flat" color="deep-purple-accent-4" size="x-small" :prepend-icon="getFaPrefix('fa-download')"

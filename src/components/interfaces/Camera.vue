@@ -7,7 +7,7 @@
       <slot name="append"></slot>
     </template>
     <template v-slot:append v-if="!hideRefresh">
-      <ToolbarTooltipButton :icon="getFaPrefix('fa-refresh')" variant="text" size="small" @click="counter++"
+      <ToolbarTooltipButton icon="fa-refresh" variant="text" size="small" @click="counter++"
         tooltip="Refresh"></ToolbarTooltipButton>
     </template>
     <div style="display: flex; position: relative;">
@@ -20,7 +20,6 @@
 <script setup lang="ts">
 import { asyncComputed } from '@/common/async-computed';
 import { connectPluginClient, connectedClient, fixupAppDomainImageUrl } from '@/common/client';
-import { getFaPrefix } from '@/common/device-icons';
 import { getDeviceFromId, registerListener } from '@/util/id-device';
 import { Camera, ScryptedInterface } from '@scrypted/types';
 import { ref, StyleValue } from 'vue';
