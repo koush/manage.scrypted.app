@@ -1,5 +1,5 @@
 <template>
-  <v-card style="height: 100%; display: flex; flex-direction: column;">
+  <v-card :style="{ height: cardHeight, display: 'flex', flexDirection: 'column' }">
     <template v-if="icon" v-slot:prepend>
       <v-icon size="small" :icon="getFaPrefix(icon)"></v-icon>
     </template>
@@ -32,7 +32,7 @@ import { DeviceProvider, ScryptedNativeId, StreamService } from '@scrypted/types
 import { FitAddon } from '@xterm/addon-fit';
 import { Terminal } from '@xterm/xterm';
 import debounce from 'lodash/debounce';
-import { onUnmounted, ref, watch } from 'vue';
+import { computed, onUnmounted, ref, watch } from 'vue';
 import ToolbarTooltipButton from '@/common/components/ToolbarTooltipButton.vue';
 
 const props = defineProps<{
@@ -47,6 +47,7 @@ const props = defineProps<{
   options?: any;
   icon?: string;
   close?: boolean;
+  height?: string;
 }>();
 
 const emits = defineEmits<{
@@ -55,13 +56,16 @@ const emits = defineEmits<{
 }>();
 
 const expanded = ref(false);
+const cardHeight = computed(() => {
+  if (expanded.value)
+    return '80vh';
+  return props.height || '400px';
+});
 function expand() {
   expanded.value = true;
-  term.resize(term.cols, term.rows * 2.5);
 }
 function contract() {
   expanded.value = false;
-  term.resize(term.cols, term.rows / 2.5);
 }
 
 function clear() {
