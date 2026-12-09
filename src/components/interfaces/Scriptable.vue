@@ -116,7 +116,7 @@ function run() {
     return;
   emits('run');
   scriptsSource.script = currentEditor.getValue();
-  device.value.eval(scriptsSource);
+  device.value.evalScript(scriptsSource);
 }
 
 async function save() {
