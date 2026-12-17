@@ -52,6 +52,20 @@ function getScreenDimensions() {
 export const windowSize = ref(getWindowDimensions());
 export const screenSize = ref(getScreenDimensions());
 
+// The iPhone Duo unfolded viewport is 669x951 pt, but `screen` reports the folded
+// cover display (466x678 pt), so the screen-based tablet check misses it. Normal
+// iPhones top out at 440x956 pt. Use the viewport short side for iPhones: the
+// unfolded Duo clears the 600 pt breakpoint while the cover display stays a phone.
+export const isLargeIPhone = computed(() => {
+    if (searchParams.get('display') === 'phone')
+        return false;
+    if (!isTouchDevice.value || isTouchTablet.value)
+        return false;
+    if (!navigator.userAgent.includes('iPhone'))
+        return false;
+    return Math.min(windowSize.value.innerWidth, windowSize.value.innerHeight) >= 600;
+});
+
 window.addEventListener('resize', () => {
     nextTick(() => {
         windowSize.value = getWindowDimensions();
