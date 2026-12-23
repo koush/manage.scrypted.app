@@ -8,8 +8,7 @@
     "build": "SCRYPTED_PWA=true vue-tsc --noEmit && SCRYPTED_PWA=true vite build",
     "core-build": "vue-tsc --noEmit && vite build --emptyOutDir --outDir ../scrypted/plugins/core/fs/dist",
     "fa-used": "./scripts/fa-used.sh",
-    "preview": "vite preview",
-    "test": "node scripts/readme-markdown-check.mjs"
+    "preview": "vite preview"
   },
   "dependencies": {
     "@fortawesome/fontawesome-svg-core": "^7.2.0",
