@@ -37,6 +37,9 @@ const emits = defineEmits<{
 const device = getDeviceFromId<Readme>(() => props.id);
 
 // Actual default values
+// The 'commonmark' preset does not include the table rule (tables are a
+// GFM extension), so README tables rendered as raw pipes. Enable just
+// the table rule; other rendering (including html: true) is unchanged.
 const mdit = markdownit('commonmark', {
   html: true,
   linkify: true,
@@ -52,7 +55,7 @@ const mdit = markdownit('commonmark', {
 
     return '<pre><code class="hljs">' + mdit.utils.escapeHtml(str) + '</code></pre>';
   }
-});
+}).enable('table');
 
 const innerHtml = asyncComputed({
   async get() {
@@ -93,5 +96,24 @@ const lineHintColor= getLineHintColor();
 
 :deep(img) {
   max-width: 100%;
+}
+
+:deep(table) {
+  border-collapse: collapse;
+  display: block;
+  margin-bottom: 12px;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+:deep(th),
+:deep(td) {
+  border: 1px solid v-bind('lineHintColor');
+  padding: 8px 12px;
+  text-align: left;
+}
+
+:deep(th) {
+  background-color: v-bind('lineHintColor');
 }
 </style>
